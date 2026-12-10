@@ -56,6 +56,12 @@ describe("Telegram edit recovery over HTTP", () => {
         buttons: [],
       });
       expect(requests.map(({ method }) => method)).toEqual(methods);
+      if (rich) {
+        expect(
+          (requests[0]!.fields.rich_message as { skip_entity_detection?: boolean })
+            .skip_entity_detection,
+        ).toBeUndefined();
+      }
       expect(requests.map(({ fields }) => fields.text ?? fields.caption)).toEqual(texts);
       for (const { fields } of requests) {
         expect(fields.message_id).toBe(321);

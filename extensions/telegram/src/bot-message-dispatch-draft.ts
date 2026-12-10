@@ -53,7 +53,6 @@ function renderStreamText(
         text,
         richMessage: buildTelegramRichMarkdownPlan(text, {
           tableMode: turn.tableMode,
-          skipEntityDetection: turn.telegramCfg.linkPreview === false,
         }).richMessage,
       }
     : {

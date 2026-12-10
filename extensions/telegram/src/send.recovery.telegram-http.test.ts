@@ -77,7 +77,10 @@ describe("Telegram send recovery conformance over HTTP", () => {
         linkPreview: false,
       });
       expect(requests.map(({ method }) => method)).toEqual(["sendRichMessage", "sendMessage"]);
-      expect(requests[0]!.fields.rich_message).toMatchObject({ skip_entity_detection: true });
+      expect(
+        (requests[0]!.fields.rich_message as { skip_entity_detection?: boolean })
+          .skip_entity_detection,
+      ).toBeUndefined();
       expect(requests[1]!.fields).toMatchObject({
         text: "answer",
         link_preview_options: { is_disabled: true },
@@ -953,4 +956,34 @@ describe("Telegram send recovery conformance over HTTP", () => {
       fields: { chat_id: "123", message_id: 321, text },
     });
   });
+
+  it.each(["direct", "public"] as const)(
+    "keeps %s rich entity detection enabled for @username mentions when linkPreview is false",
+    async (entry) => {
+      await sendThrough(
+        entry,
+        "**@katiasherif, нужна проверка** и @zabozhanov",
+        async () => {},
+        undefined,
+        true,
+        undefined,
+        { linkPreview: false },
+      );
+      expect(requests.map(({ method }) => method)).toEqual(["sendRichMessage"]);
+      const richMessage = requests[0]!.fields.rich_message as {
+        skip_entity_detection?: boolean;
+        blocks: unknown[];
+      };
+      expect(richMessage.skip_entity_detection).toBeUndefined();
+      expect(richMessage.blocks).toEqual([
+        {
+          type: "paragraph",
+          text: [
+            { type: "bold", text: "@katiasherif, нужна проверка" },
+            " и @zabozhanov",
+          ],
+        },
+      ]);
+    },
+  );
 });
