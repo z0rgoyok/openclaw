@@ -108,8 +108,9 @@ export function createTelegramDraftStream(params: {
   richMessages?: boolean;
   throttleMs?: number;
   /**
-   * When false, suppress Telegram link previews on the streamed draft. Rich
-   * messages express this as `skip_entity_detection` at render time instead.
+   * When false, suppress Telegram link previews on plain/HTML streamed drafts
+   * via `link_preview_options`. Rich messages do not emit link preview cards
+   * and keep entity detection enabled so `@username` mentions remain active.
    */
   linkPreview?: boolean;
   /** Minimum chars before sending first message (debounce for push notifications) */

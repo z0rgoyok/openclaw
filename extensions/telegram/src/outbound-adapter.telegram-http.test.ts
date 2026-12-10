@@ -99,8 +99,8 @@ describe("Telegram registered adapter conformance over HTTP", () => {
       ]);
       const fields = requests[0]!.fields;
       if (richMessages && !html) {
+        expect((fields.rich_message as { skip_entity_detection?: boolean }).skip_entity_detection).toBeUndefined();
         expect(fields.rich_message).toMatchObject({
-          skip_entity_detection: true,
           blocks: [
             {
               type: "table",

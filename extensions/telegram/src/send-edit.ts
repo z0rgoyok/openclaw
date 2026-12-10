@@ -144,7 +144,6 @@ export async function editMessageTelegram(
               })
             : buildTelegramRichMarkdownPlan(text, {
                 tableMode,
-                skipEntityDetection: !linkPreviewEnabled,
               })
           : undefined;
         // An edit replaces one message. Keep the complete rich document so a
@@ -156,7 +155,6 @@ export async function editMessageTelegram(
               maxChars: Number.MAX_SAFE_INTEGER,
               tableMode,
               richMessages: useRichMessages,
-              skipEntityDetection: !linkPreviewEnabled,
               ...(textMode === "html" ? { textMode: "html" as const } : {}),
             })[0];
         if (!page) {

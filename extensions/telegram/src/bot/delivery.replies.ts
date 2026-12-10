@@ -644,7 +644,6 @@ async function deliverReplyPlan(
       chunkMode: params.chunkMode ?? "length",
       tableMode: params.tableMode,
       richMessages: params.richMessages,
-      skipEntityDetection: params.linkPreview === false,
       ...(params.textMode ? { textMode: params.textMode } : {}),
     });
   const candidateReplies: ReplyPayload[] = [];
